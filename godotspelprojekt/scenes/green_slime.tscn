@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cuhs02q1stmws"]
 
+[ext_resource type="Script" uid="uid://bs8u4cnxvkwfe" path="res://scripts/green_slime.gd" id="1_0pvn7"]
 [ext_resource type="Texture2D" uid="uid://cb6af2bnhig0q" path="res://assets/sprites/slime_green.png" id="1_tuic5"]
 [ext_resource type="PackedScene" uid="uid://cixtpewon5hh1" path="res://scenes/killzone.tscn" id="2_0pvn7"]
 
@@ -40,17 +41,27 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hpcr0"]
-size = Vector2(8, 11)
+size = Vector2(10, 14)
 
 [node name="GreenSlime" type="Node2D" unique_id=1480186451]
+script = ExtResource("1_0pvn7")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2121007260]
 sprite_frames = SubResource("SpriteFrames_stoto")
 autoplay = "default"
-frame_progress = 0.9137945
+frame = 2
+frame_progress = 0.2044482
 
 [node name="Killzone" parent="." unique_id=1744138824 instance=ExtResource("2_0pvn7")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1494928290]
-position = Vector2(0, 6)
+position = Vector2(0, 5)
 shape = SubResource("RectangleShape2D_hpcr0")
+
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=722374820]
+position = Vector2(0, 6)
+target_position = Vector2(9, 0)
+
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1690146275]
+position = Vector2(0, 6)
+target_position = Vector2(-9, 0)
